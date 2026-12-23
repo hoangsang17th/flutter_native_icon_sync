@@ -1,0 +1,42 @@
+name: flutter_native_icon_sync
+description: "Generate native images, launcher icons and typed Flutter code for Android and iOS. Switch bundled icons manually or by flavor and date."
+version: 0.2.0
+homepage: https://github.com/hoangsang17th/flutter_native_icon_sync
+repository: https://github.com/hoangsang17th/flutter_native_icon_sync
+issue_tracker: https://github.com/hoangsang17th/flutter_native_icon_sync/issues
+documentation: https://github.com/hoangsang17th/flutter_native_icon_sync#readme
+
+environment:
+  sdk: ^3.8.1
+  flutter: ">=3.32.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  crypto: ^3.0.6
+  image: ^4.3.0           # For image processing and manipulation
+  path: ^1.9.0            # For path operations
+  yaml: ^3.1.2            # For parsing pubspec.yaml
+  args: ^2.6.0            # For CLI argument parsing
+  xml: ">=6.5.0 <8.0.0"             # For generating Android VectorDrawables
+  collection: ^1.18.0     # For collection utilities
+  logging: ^1.2.0         # For structured logging
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  test: ^1.25.8           # For unit testing
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.finvoras.dynamicicon
+        pluginClass: DynamicAppIconPlugin
+      ios:
+        pluginClass: DynamicAppIconPlugin
+
+executables:
+  sync: sync
+  native-icons: flutter_native_icon_sync

@@ -1,0 +1,16 @@
+group = 'com.finvoras.dynamicicon'
+version = '1.0'
+
+apply plugin: 'com.android.library'
+
+android {
+    namespace = 'com.finvoras.dynamicicon'
+    compileSdk = flutter.compileSdkVersion
+    defaultConfig {
+        minSdk = 21
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}

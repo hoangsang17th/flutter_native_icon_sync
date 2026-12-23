@@ -1,0 +1,23 @@
+name: flutter_native_icon_sync_example
+description: Example project demonstrating flutter_native_icon_sync package
+publish_to: none
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.8.1
+  flutter: ">=1.17.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_native_icon_sync:
+    path: ../
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true

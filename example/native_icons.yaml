@@ -1,0 +1,20 @@
+flutter_native_icon_sync:
+  platforms: [android, ios]
+  adaptive_background: "#10243C"
+  icons:
+    Primary: assets/icons/app.png
+    Navy: assets/icons/navy.png
+  images:
+    Brand: assets/images/brand.png
+  schedule:
+    - from: "2026-12-20"
+      until: "2027-01-02"
+      icon: Navy
+  fallback: Primary
+  flavors:
+    dev:
+      icons:
+        Primary: assets/icons/dev.png
+      schedule: []
+      fallback: null
+    prod: {}
