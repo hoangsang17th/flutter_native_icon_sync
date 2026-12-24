@@ -1,11 +1,12 @@
 # Flutter Native Icon Sync
 
-Generate Android and iOS image resources from Flutter assets, configure launcher icons, and let users switch icons without installing a new build. Use one YAML configuration for asset generation, typed Dart bindings, build flavors, and optional date-based changes.
+Sync Android and iOS launcher icons from Flutter assets, remove stale generated files, and switch icons at runtime. Audit older resources and review duplicate PNGs before cleanup. Use one YAML configuration for asset generation, typed Dart bindings, build flavors, and optional date-based changes.
 
 [Example app](example/README.md) · [Example configuration](example/native_icons.yaml) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/hoangsang17th/flutter_native_icon_sync/issues)
 
 | Goal | Use |
 |---|---|
+| Inspect and retire legacy icons | `audit`, `migrate`, and `prune` |
 | Share images with native views | `images` |
 | Set the default launcher icon | `icons.Primary` |
 | Offer an icon picker | Add named icons and call `NativeIcon.iconNavy.apply()` |
@@ -65,6 +66,54 @@ Future<void> restoreDefault() => chooseIcon(NativeIcon.iconPrimary);
 ```
 
 Rebuild the native app after installing the plugin or changing the asset configuration. Once installed, the app can switch between bundled icons without rebuilding.
+
+## Audit and remove old icons
+
+Changing the source path while keeping the same icon key updates the same native targets. Removing or renaming a key also removes its obsolete generated files on the next `generate` when the state file is intact. Keep stable keys for icons already shipped. Test upgrades with each alternate selected before retiring an Android alias.
+
+### Inspect an existing project
+
+```sh
+dart run flutter_native_icon_sync audit --details
+```
+
+Run this read-only command from the app root, even before configuring the generator. It groups Android main-source-set mipmaps and drawables and top-level Runner app icon and image sets. Each row shows a file count and on-disk bytes, including asset metadata. These numbers do not predict installed size or release download savings. Matching pixels are reported after decoding PNGs to RGBA. Different densities, dark mode variants and separate resource names may intentionally share pixels.
+
+| Status | Meaning |
+|---|---|
+| managed | Use the YAML recipe and generate to change these files. |
+| referenced | A name occurs in source or in the original configuration restored by clean. |
+| protected | Reserved names, drawables, image sets or unsupported formats. |
+| review | No matching reference found. Inspect before removal. |
+
+The text scan covers Android app sources, Runner sources and project settings, lib, local packages/*/{lib,android/src,ios/Classes}, pubspec.yaml and app Gradle files. Common names and comments can cause false positives. External dependencies, computed names, binary files, other targets and remote notification payloads can hide real uses. Review notification defaults, widgets, flavors and native lookups separately. Keep the state file with the generated outputs. Restore edited generated files or missing state from version control before cleanup.
+
+### Import flutter_launcher_icons
+
+```sh
+dart run flutter_native_icon_sync migrate --dry-run
+dart run flutter_native_icon_sync migrate
+dart run flutter_native_icon_sync generate -c native_icons.migrated.yaml --dry-run
+```
+
+Migration reads flutter_launcher_icons.yaml first, then pubspec.yaml if the first file is absent. Pass `-c path/to/config.yaml` to select another input. It imports enabled Android/iOS platforms and a shared primary image, prints unsupported settings and creates a separate draft without overwriting existing files. Different platform images require manual configuration. Review adaptive icons, flavors, alternate names and activity settings. Merge the draft into the existing recipe or use the separate file consistently. Run generate after review. Migration leaves the old generator, native files and source images intact.
+
+### Prune one reviewed resource group
+
+```sh
+dart run flutter_native_icon_sync prune --resource mipmap:old_logo --dry-run
+dart run flutter_native_icon_sync prune --resource mipmap:old_logo
+```
+
+Use exact IDs from audit. Repeat `--resource` for additional groups such as `appiconset:OldLogo`. Only reviewed, unreferenced PNG mipmap groups and simple PNG app icon sets are eligible. Adaptive XML groups and reserved generator names are protected. Every selected group is validated before deletion. The command copies all selected files to a unique directory under `.native_icon_sync/backups/`, checks their hashes and prints the backup location. Keep backups out of version control and Flutter assets.
+
+To undo a prune, copy the contents of the printed backup directory into the app root, preserving relative paths. For example, on macOS or Linux replace the placeholder below with the printed directory. Review existing files before overwriting them.
+
+```sh
+cp -Ri .native_icon_sync/backups/prune-XXXXXX/. .
+```
+
+Run audit again and test each flavor. The doctor command checks generated output drift separately.
 
 ## Configuration
 

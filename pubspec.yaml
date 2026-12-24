@@ -1,6 +1,6 @@
 name: flutter_native_icon_sync
-description: "Generate native images, launcher icons and typed Flutter code for Android and iOS. Switch bundled icons manually or by flavor and date."
-version: 0.2.0
+description: Sync Android and iOS launcher icons, remove stale assets, detect duplicates, and switch Flutter app icons at runtime or by date.
+version: 0.3.0
 homepage: https://github.com/hoangsang17th/flutter_native_icon_sync
 repository: https://github.com/hoangsang17th/flutter_native_icon_sync
 issue_tracker: https://github.com/hoangsang17th/flutter_native_icon_sync/issues

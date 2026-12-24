@@ -45,6 +45,7 @@ bool _ownedPath(String path) =>
     ).hasMatch(path);
 
 class OutputPlan {
+  Set<String> get managed => _old.keys.toSet();
   final Map<String, List<int>> files = {};
   final Map<String, String> _old = {};
   final Map<String, String> _originals = {};
